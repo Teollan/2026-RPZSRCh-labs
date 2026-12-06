@@ -76,7 +76,7 @@ struct rclcpp::TypeAdapter<lab2::PointCloudXYZ, sensor_msgs::msg::PointCloud2>
   }
 
   // ROS -> PCL: find the x, y, z fields and read them from every point.
-  static void convert_to_custom(const ros_message_type & source, custom_type & destination)
+  static void convert_to_custom(const ros_message_type& source, custom_type& destination)
   {
     const auto count = ++lab2::to_pcl_conversions;
     RCLCPP_INFO(

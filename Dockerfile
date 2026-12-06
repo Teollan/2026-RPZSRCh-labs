@@ -6,6 +6,9 @@ RUN apt-get update \
         libpcl-dev \
         ros-${ROS_DISTRO}-smacc2 \
         ros-${ROS_DISTRO}-behaviortree-cpp \
+        ros-${ROS_DISTRO}-ros2-control \
+        ros-${ROS_DISTRO}-ros2-controllers \
+        python3-matplotlib \
     && rm -rf /var/lib/apt/lists/*
 
 # Run as the image's `ubuntu` user (UID/GID 1000, same as the host user), so

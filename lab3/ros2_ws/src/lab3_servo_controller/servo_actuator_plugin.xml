@@ -1,0 +1,8 @@
+<library path="lab3_servo_controller">
+  <class
+    name="lab3_servo_controller/ServoActuator"
+    type="lab3_servo_controller::ServoActuator"
+    base_class_type="hardware_interface::ActuatorInterface">
+    <description>Simulated servo with an acceleration limit and actuation/feedback delays.</description>
+  </class>
+</library>

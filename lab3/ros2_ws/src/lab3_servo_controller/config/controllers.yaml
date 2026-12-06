@@ -1,0 +1,23 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 20
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    p_controller:
+      type: lab3_servo_controller/PController
+
+    pd_controller:
+      type: lab3_servo_controller/PdController
+
+p_controller:
+  ros__parameters:
+    joint: servo_joint
+    kp: 5.0
+
+pd_controller:
+  ros__parameters:
+    joint: servo_joint
+    kp: 5.0
+    loop_delay: 0.15
