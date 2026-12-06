@@ -1,9 +1,11 @@
-FROM ros:lyrical
+FROM ros:jazzy
 
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         libpcl-dev \
+        ros-${ROS_DISTRO}-smacc2 \
+        ros-${ROS_DISTRO}-behaviortree-cpp \
     && rm -rf /var/lib/apt/lists/*
 
 # Run as the image's `ubuntu` user (UID/GID 1000, same as the host user), so

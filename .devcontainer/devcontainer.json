@@ -1,5 +1,5 @@
 {
-  "name": "RPZSRCh (ROS 2 Lyrical)",
+  "name": "RPZSRCh (ROS 2 Jazzy)",
   "dockerComposeFile": "../compose.yaml",
   "service": "ros",
   "workspaceFolder": "/RPZSRCh",
@@ -14,7 +14,7 @@
       ],
       "settings": {
         "C_Cpp.default.includePath": [
-          "/opt/ros/lyrical/include/**",
+          "/opt/ros/jazzy/include/**",
           "${workspaceFolder}/*/ros2_ws/install/**/include/**",
           "${workspaceFolder}/*/ros2_ws/src/**"
         ],

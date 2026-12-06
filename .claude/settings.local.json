@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:smacc2.robosoft.ai)",
+      "Bash(grep -v \"^#\\\\|^$\")",
+      "Bash(python3 -I -)",
+      "Bash(docker exec *)",
+      "WebFetch(domain:robosoft.ai)",
+      "Bash(grep -vE \"^mkr/|\\\\.pdf$|\\\\.docx$\")",
+      "Bash(docker run *)",
+      "Bash(python3 -I -c \"import xml.etree.ElementTree as E,sys; E.parse\\(sys.argv[1]\\); print\\('well-formed'\\)\" /home/teo/University/sem7/RPZSRCh/lab3/ros2_ws/src/lab3_maid_robot/behavior_tree.xml)"
+    ]
+  }
+}
