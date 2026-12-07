@@ -1,0 +1,35 @@
+// Render: dot -Tpng -Gdpi=150 maid_robot_fsm.dot -o maid_robot_fsm_diagram.png
+digraph SmMaidRobot {
+  rankdir=TB;
+  fontname="DejaVu Sans";
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#E8F0FE", color="#4A6FA5"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+
+  start [shape=circle, label="", width=0.25, style=filled, fillcolor=black];
+
+  StEnterRoom       [label=<<b>StEnterRoom</b><br/><font point-size="9">OrRoom: CbEnterRoom</font>>];
+  StCheckBedding    [label=<<b>StCheckBedding</b><br/><font point-size="9">OrRoom: CbCheckBedding</font>>];
+  StReplaceBedding  [label=<<b>StReplaceBedding</b><br/><font point-size="9">OrRoom: CbReplaceBedding</font>>];
+  StCleanBed        [label=<<b>StCleanBed</b><br/><font point-size="9">OrRoom: CbCleanBed</font>>];
+  StCheckBlankets   [label=<<b>StCheckBlankets</b><br/><font point-size="9">OrRoom: CbCheckBlankets</font>>];
+  StChangeBlankets  [label=<<b>StChangeBlankets</b><br/><font point-size="9">OrRoom: CbChangeBlankets</font>>];
+  StExitRoom        [label=<<b>StExitRoom</b><br/><font point-size="9">OrRoom: CbExitRoom<br/>OrCalendar: CbAdvanceSeason</font>>];
+
+  start -> StEnterRoom;
+
+  StEnterRoom      -> StCheckBedding   [label="EvRoomEntered"];
+
+  StCheckBedding   -> StCleanBed       [label="EvBeddingPresent\n[SUCCESS]"];
+  StCheckBedding   -> StReplaceBedding [label="EvBeddingMissing\n[ABORT]"];
+  StReplaceBedding -> StCleanBed       [label="EvBeddingReplaced"];
+
+  StCleanBed       -> StCleanBed       [label="EvBedStillDirty\n[CONTINUELOOP]"];
+  StCleanBed       -> StCheckBlankets  [label="EvBedClean\n[SUCCESS]"];
+  StCleanBed       -> StCheckBlankets  [label="EvCleaningAbandoned\n[ABORT]", style=dashed];
+
+  StCheckBlankets  -> StExitRoom       [label="EvBlanketInSeason"];
+  StCheckBlankets  -> StChangeBlankets [label="EvBlanketOutOfSeason"];
+  StChangeBlankets -> StExitRoom       [label="EvBlanketsChanged"];
+
+  StExitRoom       -> StEnterRoom      [label="EvRoomExited", constraint=false];
+}

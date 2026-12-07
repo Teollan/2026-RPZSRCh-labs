@@ -18,7 +18,6 @@ private:
 public:
   void runtimeConfigure() override {
     this->requiresClient(room);
-    // Lives in OrCalendar: SMACC2 finds it in the other orthogonal (with a warning).
     this->requiresClient(calendar);
   }
 

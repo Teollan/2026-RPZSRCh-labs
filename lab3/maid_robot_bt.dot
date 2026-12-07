@@ -1,0 +1,73 @@
+// Render: dot -Tpng -Gdpi=150 maid_robot_bt.dot -o maid_robot_bt_diagram.png
+// Every leaf except AdvanceSeason is wrapped in <Delay delay_msec="1000"> in behavior_tree.xml;
+// those decorators are left out here to keep the tree readable.
+digraph MainTree {
+  rankdir=TB;
+  nodesep=0.25;
+  ranksep=0.45;
+  ordering=out;  // children left to right in tick order
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [arrowhead=none, color="#555555"];
+
+  // control nodes
+  node [shape=box, style="filled", fillcolor="#FFE9B3", color="#B07D00"];
+  repeat    [label="Repeat\nnum_cycles = -1", shape=hexagon, fillcolor="#E0E0E0", color="#666666"];
+  sequence  [label="→ Sequence"];
+  bedding   [label="? Fallback"];
+  cleaning  [label="? Fallback"];
+  blankets  [label="? Fallback"];
+
+  // decorators
+  node [shape=hexagon, style="filled", fillcolor="#E0E0E0", color="#666666"];
+  inverter  [label="Inverter"];
+  force     [label="ForceSuccess"];
+  retry     [label="RetryUntilSuccessful\nnum_attempts = 3"];
+
+  // conditions
+  node [shape=ellipse, style="filled", fillcolor="#D9F2D9", color="#3C8D3C"];
+  hasBedding  [label="HasBedding"];
+  hasStains   [label="HasStains"];
+  inSeason    [label="IsBlanketInSeason\nseason = {current_season}"];
+
+  // actions
+  node [shape=box, style="rounded,filled", fillcolor="#E8F0FE", color="#4A6FA5"];
+  enterRoom      [label="EnterRoom"];
+  replaceBedding [label="ReplaceBedding"];
+  cleanStains    [label="CleanStains"];
+  changeBlankets [label="ChangeBlankets\nseason = {current_season}"];
+  exitRoom       [label="ExitRoom"];
+  advanceSeason  [label="AdvanceSeason\nseason = {current_season}"];
+
+  repeat   -> sequence;
+  sequence -> enterRoom;
+  sequence -> bedding;
+  sequence -> cleaning;
+  sequence -> blankets;
+  sequence -> exitRoom;
+  sequence -> advanceSeason;
+
+  bedding  -> hasBedding;
+  bedding  -> replaceBedding;
+
+  cleaning -> inverter;
+  cleaning -> force;
+  inverter -> hasStains;
+  force    -> retry;
+  retry    -> cleanStains;
+
+  blankets -> inSeason;
+  blankets -> changeBlankets;
+
+  // legend
+  subgraph cluster_legend {
+    label="Legend"; fontname="DejaVu Sans"; fontsize=10; color="#AAAAAA"; style=rounded;
+    node [fontsize=9, width=0.9, height=0.3];
+    legendControl   [label="control", shape=box, style=filled, fillcolor="#FFE9B3", color="#B07D00"];
+    legendDecorator [label="decorator", shape=hexagon, style=filled, fillcolor="#E0E0E0", color="#666666"];
+    legendCondition [label="condition", shape=ellipse, style=filled, fillcolor="#D9F2D9", color="#3C8D3C"];
+    legendAction    [label="action", shape=box, style="rounded,filled", fillcolor="#E8F0FE", color="#4A6FA5"];
+    {rank=same; legendControl; legendDecorator; legendCondition; legendAction;}
+    legendControl -> legendDecorator -> legendCondition -> legendAction [style=invis];
+  }
+  cleanStains -> legendControl [style=invis];
+}

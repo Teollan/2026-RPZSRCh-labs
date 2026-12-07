@@ -13,6 +13,15 @@ the template's styles, with body text styled like the lab assignments:
 Times New Roman 14 pt, first-line indent 1.25 cm, bold headings. Code blocks
 are syntax-highlighted by report.lua.
 
+A code listing can be kept out of report.md: a block like
+
+    <!-- listing
+    ros2_ws/src/pkg/src/node.cpp
+    -->
+
+(paths relative to report.md) is expanded into a "Лістинг коду програми"
+section with every file's current contents, in the .odt only.
+
 Export the PDF from LibreOffice (File > Export as PDF). Needs pandoc on PATH.
 """
 import argparse
@@ -368,6 +377,48 @@ def split_markdown(text):
     return (lab.group(1) if lab else None), (topic.group(1).strip() if topic else None), body
 
 
+REPO_ROOT = HERE.parent.parent
+LISTING_HEADING = '## Лістинг коду програми'
+LISTING_LANGUAGES = {
+    '.hpp': 'cpp', '.cpp': 'cpp', '.h': 'cpp', '.c': 'cpp',
+    '.py': 'python', '.xml': 'xml', '.urdf': 'xml', '.yaml': 'yaml', '.yml': 'yaml',
+    '.action': 'text', '.msg': 'text', '.srv': 'text', '.txt': 'cmake',
+}
+LISTING_COMMENTS = {'cpp': '// {}', 'xml': '<!-- {} -->'}
+
+
+def listing_section(paths, base_dir):
+    """The code listing for the given files, paths relative to base_dir."""
+    parts = [LISTING_HEADING, '']
+    for rel in paths:
+        path = (base_dir / rel).resolve()
+        if not path.is_file():
+            sys.exit(f'listing: {path} not found')
+        lang = LISTING_LANGUAGES.get(path.suffix, 'text')
+        header = LISTING_COMMENTS.get(lang, '# {}').format(path.relative_to(REPO_ROOT))
+        code = path.read_text(encoding='utf-8').rstrip('\n')
+
+        # Keep a shebang or XML declaration on the first line, above the path comment.
+        first, _, rest = code.partition('\n')
+        if first.startswith(('#!', '<?xml')):
+            code = f'{first}\n{header}\n{rest}'
+        else:
+            code = f'{header}\n\n{code}'
+
+        parts += [f'### {path.name}', '', f'```{lang}', code, '```', '']
+    return '\n'.join(parts)
+
+
+def expand_listing(body, base_dir):
+    """Replace a <!-- listing ... --> block (one file path per line, relative to
+    the report) with the full code listing. The block is invisible in rendered
+    Markdown, so the listing only appears in the .odt / .pdf."""
+    def replace(match):
+        paths = [line.strip() for line in match.group(1).splitlines() if line.strip()]
+        return listing_section(paths, base_dir)
+    return re.sub(r'<!--\s*listing\s*\n(.*?)-->', replace, body, flags=re.S)
+
+
 def built_by_us(odt):
     """Reports from this script carry the renamed title styles (TitleP1...)."""
     try:
@@ -386,6 +437,7 @@ def main():
 
     md = args.markdown.resolve()
     lab, topic, body = split_markdown(md.read_text(encoding='utf-8'))
+    body = expand_listing(body, md.parent)
     lab, topic = args.lab or lab, args.topic or topic
     if not lab or not topic:
         sys.exit('could not find the lab number or topic in report.md; pass --lab and --topic')

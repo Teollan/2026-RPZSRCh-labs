@@ -23,7 +23,6 @@ inline Season makeRandomSeason() {
   return static_cast<Season>(std::rand() % 4);
 }
 
-// Winter -> Spring -> Summer -> Autumn -> Winter
 inline Season nextSeason(Season season) {
   return static_cast<Season>((static_cast<int>(season) + 1) % 4);
 }

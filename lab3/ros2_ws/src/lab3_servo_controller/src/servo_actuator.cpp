@@ -1,5 +1,3 @@
-// Simulated servo posing as real hardware: ros2_control can't tell the difference.
-
 #include <memory>
 #include <string>
 
