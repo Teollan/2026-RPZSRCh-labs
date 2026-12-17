@@ -21,7 +21,8 @@
         "C_Cpp.default.compileCommands": [
           "${workspaceFolder}/lab1/ros2_ws/build/compile_commands.json",
           "${workspaceFolder}/lab2/ros2_ws/build/compile_commands.json",
-          "${workspaceFolder}/lab3/ros2_ws/build/compile_commands.json"
+          "${workspaceFolder}/lab3/ros2_ws/build/compile_commands.json",
+          "${workspaceFolder}/lab4/ros2_ws/build/compile_commands.json"
         ],
         "C_Cpp.default.cppStandard": "gnu++20",
         "C_Cpp.default.cStandard": "gnu17",

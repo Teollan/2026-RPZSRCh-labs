@@ -8,6 +8,8 @@ RUN apt-get update \
         ros-${ROS_DISTRO}-behaviortree-cpp \
         ros-${ROS_DISTRO}-ros2-control \
         ros-${ROS_DISTRO}-ros2-controllers \
+        ros-${ROS_DISTRO}-rtest \
+        libgmock-dev \
         python3-matplotlib \
     && rm -rf /var/lib/apt/lists/*
 
