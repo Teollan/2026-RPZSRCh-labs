@@ -16,11 +16,6 @@ LowPassFilterNode::LowPassFilterNode(const rclcpp::NodeOptions& options)
     "signal/raw", 10,
     [this](const Signal& message) { onRawSignal(message); }
   );
-
-  RCLCPP_INFO(
-    get_logger(), "Low-pass filter: fc = %.2f Hz, fs = %.2f Hz, alpha = %.4f",
-    Fc, Fs, alpha
-  );
 }
 
 void LowPassFilterNode::onRawSignal(const Signal& message) {

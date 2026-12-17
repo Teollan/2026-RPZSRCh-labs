@@ -54,8 +54,6 @@ void BatteryMonitorNode::enterFault(const std::string& reason, float voltage) {
   hardware->logCriticalFault(reason, voltage);
   hardware->setStatusLed(LedColor::red);
   publishEmergencyStop(true);
-
-  RCLCPP_ERROR(get_logger(), "%s (%.2f V): emergency stop", reason.c_str(), voltage);
 }
 
 void BatteryMonitorNode::onVoltage(const Voltage& message) {
@@ -99,7 +97,6 @@ void BatteryMonitorNode::onResetFault(
 
   response.success = true;
   response.message = "fault cleared";
-  RCLCPP_INFO(get_logger(), "Fault cleared at %.2f V", lastVoltage);
 }
 
 }  // namespace lab4
