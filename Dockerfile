@@ -11,16 +11,16 @@ RUN apt-get update \
         ros-${ROS_DISTRO}-rtest \
         libgmock-dev \
         python3-matplotlib \
+        ros-${ROS_DISTRO}-ros-gz \
+        ros-${ROS_DISTRO}-turtlebot3-gazebo \
     && rm -rf /var/lib/apt/lists/*
 
-# Run as the image's `ubuntu` user (UID/GID 1000, same as the host user), so
-# files created in the mounted repo stay owned by the host user, not root.
-# Passwordless sudo keeps `sudo apt install ...` available inside.
 RUN echo 'ubuntu ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/ubuntu \
     && chmod 0440 /etc/sudoers.d/ubuntu
 
-# System-wide, so it applies to whichever user opens a shell.
 RUN echo 'source /opt/ros/$ROS_DISTRO/setup.bash' >> /etc/bash.bashrc
+
+ENV TURTLEBOT3_MODEL=burger
 
 WORKDIR /RPZSRCh
 

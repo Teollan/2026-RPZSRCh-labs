@@ -7,6 +7,14 @@ services:
     init: true
     volumes:
       - .:/RPZSRCh
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw # X11 passthrough for GUIs.
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+      - "${RENDER_GID}"
     working_dir: /RPZSRCh
     stdin_open: true
     tty: true
