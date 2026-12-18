@@ -15,5 +15,8 @@ build/
 install/
 log/
 
+# Python bytecode
+__pycache__/
+
 # Report title-page template (tools/report/build_report.py)
 !tools/report/*.odt
